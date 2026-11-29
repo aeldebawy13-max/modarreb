@@ -1665,3 +1665,6 @@ body {
 .fm-app[data-theme='sunset'] .fm-balance { background: linear-gradient(135deg, #4e1b2b, #2c0e18); border-color: rgba(255, 107, 129, .3); }
 .fm-app[data-theme='sunset'] .fm-pill { background: rgba(255, 107, 129, .15); color: #ffd9df; }
 
+/* ثيم المكس: كل شاشة بلون مختلف */
+.fm-app[data-theme='mix'] { }
+
