@@ -1550,3 +1550,118 @@ body {
 .fm-coachcell { white-space: normal !important; min-width: 110px; }
 .fm-coachcell small { display: block; color: #9fb8a5; font-size: 11px; }
 
+/* ===== ثيمات ملونة لامعة ===== */
+.fm-app[data-theme='gold'] {
+    --fm-bg: #1c1404;
+    background-image: radial-gradient(130% 55% at 50% 0%, #4a360d 0%, rgba(28, 20, 4, 0.94) 52%, #120c02 100%);
+    --fm-panel: #38290e;
+    --fm-panel-2: #4a3714;
+    --fm-line: rgba(255, 201, 60, 0.22);
+    --fm-ink: #fff9e8;
+    --fm-ink-2: #dcc99c;
+    --fm-teal: #ffc93c;
+    --fm-teal-dark: #e0a812;
+}
+.fm-app[data-theme='ocean'] {
+    --fm-bg: #04121f;
+    background-image: radial-gradient(130% 55% at 50% 0%, #0d3a5c 0%, rgba(4, 18, 31, 0.94) 52%, #020c14 100%);
+    --fm-panel: #0e2c46;
+    --fm-panel-2: #14395a;
+    --fm-line: rgba(76, 184, 255, 0.22);
+    --fm-ink: #eaf7ff;
+    --fm-ink-2: #a4cbe4;
+    --fm-teal: #4cb8ff;
+    --fm-teal-dark: #2c92dd;
+}
+.fm-app[data-theme='violet'] {
+    --fm-bg: #120826;
+    background-image: radial-gradient(130% 55% at 50% 0%, #341b63 0%, rgba(18, 8, 38, 0.94) 52%, #0b0419 100%);
+    --fm-panel: #241245;
+    --fm-panel-2: #301a58;
+    --fm-line: rgba(164, 139, 255, 0.24);
+    --fm-ink: #f4efff;
+    --fm-ink-2: #c3b3e8;
+    --fm-teal: #a48bff;
+    --fm-teal-dark: #8366ee;
+}
+.fm-app[data-theme='sunset'] {
+    --fm-bg: #1f0a10;
+    background-image: radial-gradient(130% 55% at 50% 0%, #5c1a2e 0%, rgba(31, 10, 16, 0.94) 52%, #14060a 100%);
+    --fm-panel: #3d1420;
+    --fm-panel-2: #4e1b2b;
+    --fm-line: rgba(255, 107, 129, 0.24);
+    --fm-ink: #fff0f2;
+    --fm-ink-2: #e6b3bc;
+    --fm-teal: #ff8ba0;
+    --fm-teal-dark: #e5647d;
+}
+
+/* أزرار اختيار الثيم */
+.fm-themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.fm-theme {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--fm-panel-2); border: 1px solid var(--fm-line);
+    color: var(--fm-ink); border-radius: 999px; padding: 8px 13px;
+    font-size: 13px; cursor: pointer;
+}
+.fm-theme.is-on { border-color: var(--fm-teal); box-shadow: 0 0 0 1px var(--fm-teal), 0 4px 14px rgba(0,0,0,.3); font-weight: 700; }
+.fm-themedot { width: 15px; height: 15px; border-radius: 50%; box-shadow: 0 0 8px currentColor; }
+
+/* ===== تابات سفلية أكبر وملونة ===== */
+.fm-nav { padding: 8px 5px; gap: 4px; }
+.fm-navbtn { font-size: 11.5px; padding: 8px 0 6px; border-radius: 13px; gap: 3px; }
+.fm-navicon svg { width: 25px; height: 25px; }
+.fm-navlabel { font-size: 11.5px; }
+.fm-navbtn.c-gold { color: #ffc93c; }
+.fm-navbtn.c-violet { color: #a48bff; }
+.fm-navbtn.c-teal { color: #22f2a4; }
+.fm-navbtn.c-blue { color: #4cb8ff; }
+.fm-navbtn.c-orange { color: #ff9f43; }
+.fm-navbtn.c-gold.is-on { color: #241a02; background: linear-gradient(140deg, #ffd869, #f0a90f); box-shadow: 0 6px 16px rgba(255, 201, 60, .35); }
+.fm-navbtn.c-violet.is-on { color: #150b2e; background: linear-gradient(140deg, #bda6ff, #8366ee); box-shadow: 0 6px 16px rgba(164, 139, 255, .35); }
+.fm-navbtn.c-teal.is-on { color: #04120c; background: linear-gradient(140deg, #22f2a4, #0fbf88); box-shadow: 0 6px 16px rgba(34, 242, 164, .35); }
+.fm-navbtn.c-blue.is-on { color: #03121f; background: linear-gradient(140deg, #7ccdff, #2c92dd); box-shadow: 0 6px 16px rgba(76, 184, 255, .35); }
+.fm-navbtn.c-orange.is-on { color: #221102; background: linear-gradient(140deg, #ffb56b, #f07f13); box-shadow: 0 6px 16px rgba(255, 159, 67, .35); }
+
+/* اختصارات فوق في الرئيسية */
+.fm-quick { display: flex; gap: 7px; padding: 10px 12px 2px; overflow-x: auto; }
+.fm-quickbtn {
+    flex-shrink: 0; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+    border: 1px solid var(--fm-line); background: var(--fm-panel-2); cursor: pointer;
+}
+.fm-quickbtn.c-teal { color: #22f2a4; border-color: rgba(34,242,164,.35); }
+.fm-quickbtn.c-gold { color: #ffc93c; border-color: rgba(255,201,60,.35); }
+.fm-quickbtn.c-violet { color: #a48bff; border-color: rgba(164,139,255,.35); }
+.fm-quickbtn.c-blue { color: #4cb8ff; border-color: rgba(76,184,255,.35); }
+.fm-quickbtn.c-orange { color: #ff9f43; border-color: rgba(255,159,67,.35); }
+
+/* أيقونات قايمة المزيد بألوان */
+.fm-menuicon.c-teal { color: #22f2a4; }
+.fm-menuicon.c-gold { color: #ffc93c; }
+.fm-menuicon.c-violet { color: #a48bff; }
+.fm-menuicon.c-blue { color: #4cb8ff; }
+.fm-menuicon.c-orange { color: #ff9f43; }
+
+/* كروت السوق أكبر */
+.fm-card { padding: 14px; gap: 9px; border-radius: 14px; }
+.fm-cardname { font-size: 16px; }
+.fm-cardmeta { font-size: 13px; }
+
+/* أسطح الثيمات: البانلات والشريط */
+.fm-app[data-theme='gold'] .fm-panel { background: linear-gradient(168deg, rgba(255, 201, 60, .10) 0%, rgba(56, 41, 14, .96) 42%, rgba(32, 22, 6, .98) 100%); border-color: rgba(255, 201, 60, .20); }
+.fm-app[data-theme='gold'] .fm-nav { background: linear-gradient(180deg, rgba(58, 43, 14, .97), rgba(28, 20, 4, .99)); }
+.fm-app[data-theme='gold'] .fm-balance { background: linear-gradient(135deg, #4a3714, #2c200b); border-color: rgba(255, 201, 60, .3); }
+.fm-app[data-theme='gold'] .fm-pill { background: rgba(255, 201, 60, .14); color: #ffe9b0; }
+.fm-app[data-theme='ocean'] .fm-panel { background: linear-gradient(168deg, rgba(76, 184, 255, .10) 0%, rgba(14, 44, 70, .96) 42%, rgba(7, 26, 42, .98) 100%); border-color: rgba(76, 184, 255, .20); }
+.fm-app[data-theme='ocean'] .fm-nav { background: linear-gradient(180deg, rgba(12, 44, 70, .97), rgba(4, 18, 31, .99)); }
+.fm-app[data-theme='ocean'] .fm-balance { background: linear-gradient(135deg, #14395a, #0a2440); border-color: rgba(76, 184, 255, .3); }
+.fm-app[data-theme='ocean'] .fm-pill { background: rgba(76, 184, 255, .14); color: #cfeaff; }
+.fm-app[data-theme='violet'] .fm-panel { background: linear-gradient(168deg, rgba(164, 139, 255, .10) 0%, rgba(36, 18, 69, .96) 42%, rgba(20, 9, 42, .98) 100%); border-color: rgba(164, 139, 255, .22); }
+.fm-app[data-theme='violet'] .fm-nav { background: linear-gradient(180deg, rgba(48, 26, 88, .97), rgba(18, 8, 38, .99)); }
+.fm-app[data-theme='violet'] .fm-balance { background: linear-gradient(135deg, #301a58, #1c0f3a); border-color: rgba(164, 139, 255, .3); }
+.fm-app[data-theme='violet'] .fm-pill { background: rgba(164, 139, 255, .16); color: #e3d9ff; }
+.fm-app[data-theme='sunset'] .fm-panel { background: linear-gradient(168deg, rgba(255, 107, 129, .10) 0%, rgba(61, 20, 32, .96) 42%, rgba(34, 10, 18, .98) 100%); border-color: rgba(255, 107, 129, .22); }
+.fm-app[data-theme='sunset'] .fm-nav { background: linear-gradient(180deg, rgba(78, 27, 43, .97), rgba(31, 10, 16, .99)); }
+.fm-app[data-theme='sunset'] .fm-balance { background: linear-gradient(135deg, #4e1b2b, #2c0e18); border-color: rgba(255, 107, 129, .3); }
+.fm-app[data-theme='sunset'] .fm-pill { background: rgba(255, 107, 129, .15); color: #ffd9df; }
+
