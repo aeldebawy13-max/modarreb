@@ -68,7 +68,7 @@ body {
     padding: 0 18px;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    background: #16352a;
+    background: linear-gradient(140deg, #1c4a37, #12352a);
     color: #eaf4ef;
     font-family: inherit;
     font-size: 14px;
@@ -89,9 +89,10 @@ body {
 }
 
 .file-button[data-variant='primary'] {
-    background: linear-gradient(135deg, #2ee6a8, #14a97d);
+    background: linear-gradient(135deg, #34ffb0 0%, #12d394 55%, #0bb07d 100%);
     border-color: transparent;
-    color: #04120c;
+    color: #04140d;
+    box-shadow: 0 10px 24px rgba(34, 242, 164, 0.28);
 }
 
 .file-button[data-variant='ghost'] {
@@ -107,16 +108,20 @@ body {
 }
 
 .fm-app {
-    --fm-bg: #06120e;
-    --fm-panel: #0d1f19;
-    --fm-panel-2: #12281f;
-    --fm-line: rgba(255, 255, 255, 0.08);
-    --fm-ink: #eaf4ef;
-    --fm-ink-2: #93b3a6;
-    --fm-teal: #2ee6a8;
-    --fm-teal-dark: #0f8f68;
-    --fm-gold: #f0b429;
-    --fm-red: #ff6b6b;
+    --fm-bg: #061a12;
+    background-image: radial-gradient(130% 55% at 50% 0%, #0f4430 0%, rgba(6, 26, 18, 0.92) 52%, #04120d 100%);
+    --fm-panel: #103428;
+    --fm-panel-2: #17452f;
+    --fm-line: rgba(94, 255, 196, 0.16);
+    --fm-ink: #f3fff9;
+    --fm-ink-2: #a6d2bf;
+    --fm-teal: #22f2a4;
+    --fm-teal-dark: #0fbf88;
+    --fm-gold: #ffc93c;
+    --fm-red: #ff6b81;
+    --fm-violet: #a48bff;
+    --fm-blue: #4cb8ff;
+    --fm-orange: #ff9f43;
     background: var(--fm-bg);
     color: var(--fm-ink);
     font-family: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -215,8 +220,10 @@ body {
 }
 
 .fm-panel {
-    background: var(--fm-panel);
-    border: 1px solid var(--fm-line);
+    background:
+        linear-gradient(168deg, rgba(34, 242, 164, 0.1) 0%, rgba(16, 52, 40, 0.96) 42%, rgba(9, 32, 23, 0.98) 100%);
+    border: 1px solid rgba(34, 242, 164, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
     border-radius: 16px;
     padding: 14px;
     display: flex;
@@ -1098,7 +1105,7 @@ body {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 2px;
-    background: rgba(7, 20, 15, 0.97);
+    background: linear-gradient(180deg, rgba(9, 40, 29, 0.97) 0%, rgba(5, 22, 16, 0.99) 100%);
     border-top: 1px solid var(--fm-line);
     padding: 6px 4px;
     backdrop-filter: blur(8px);
@@ -1119,8 +1126,10 @@ body {
 }
 
 .fm-navbtn.is-on {
-    color: var(--fm-teal);
-    background: rgba(46, 230, 168, 0.08);
+    color: #04120c;
+    background: linear-gradient(140deg, #22f2a4, #0fbf88);
+    box-shadow: 0 6px 16px rgba(34, 242, 164, 0.32);
+    font-weight: 700;
 }
 
 .fm-navicon {
@@ -1299,5 +1308,222 @@ body {
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
+}
+
+
+/* ===== الجوايز الفردية ===== */
+.fm-awards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fm-award {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: rgba(9, 36, 26, 0.75);
+    border: 1px solid rgba(94, 255, 196, 0.12);
+}
+
+.fm-award.is-mine {
+    border-color: rgba(255, 201, 60, 0.55);
+    background: linear-gradient(135deg, rgba(255, 201, 60, 0.16), rgba(9, 36, 26, 0.9));
+}
+
+.fm-awardicon {
+    font-size: 20px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+.fm-awardbody {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.fm-awardtitle {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fm-ink);
+}
+
+.fm-awardplayer {
+    font-size: 12px;
+    color: var(--fm-teal);
+    font-weight: 700;
+}
+
+.fm-awardmeta {
+    font-size: 11px;
+    color: var(--fm-ink-2);
+}
+
+.fm-award .fm-chip {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-color: rgba(255, 201, 60, 0.6);
+    background: rgba(255, 201, 60, 0.18);
+    color: var(--fm-gold);
+}
+
+/* ===== العالم ===== */
+.fm-worldlist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fm-worldrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: rgba(9, 36, 26, 0.7);
+    border: 1px solid rgba(94, 255, 196, 0.1);
+    font-size: 12px;
+}
+
+.fm-worldcomp {
+    color: var(--fm-ink-2);
+}
+
+.fm-worldclub {
+    color: var(--fm-ink);
+    font-weight: 700;
+    text-align: left;
+}
+
+/* ===== ملف المدرب ===== */
+.fm-navicon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fm-profilehead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fm-avatar {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: rgba(9, 36, 26, 0.85);
+    border: 2px solid var(--fm-teal);
+    box-shadow: 0 10px 24px rgba(34, 242, 164, 0.22);
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.fm-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fm-avatar input {
+    display: none;
+}
+
+.fm-avatarempty {
+    font-size: 22px;
+}
+
+.fm-profileinfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.fm-nameinput {
+    background: rgba(9, 36, 26, 0.9);
+    border: 1px solid var(--fm-line);
+    border-radius: 10px;
+    color: var(--fm-ink);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 8px 10px;
+    width: 100%;
+}
+
+.fm-nameinput:focus {
+    outline: none;
+    border-color: var(--fm-teal);
+    box-shadow: 0 0 0 3px rgba(34, 242, 164, 0.16);
+}
+
+.fm-profilerole {
+    font-size: 11px;
+    color: var(--fm-ink-2);
+}
+
+.fm-lineage {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fm-lineagerow {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(9, 36, 26, 0.7);
+    border: 1px solid rgba(94, 255, 196, 0.1);
+}
+
+.fm-lineagerow.is-now {
+    border-color: rgba(34, 242, 164, 0.45);
+    background: linear-gradient(135deg, rgba(34, 242, 164, 0.14), rgba(9, 36, 26, 0.9));
+}
+
+.fm-lineagegen {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--fm-teal);
+}
+
+.fm-lineagename {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fm-lineagemeta {
+    font-size: 11px;
+    color: var(--fm-ink-2);
+}
+
+.fm-quickitem:nth-child(1) b {
+    color: var(--fm-teal);
+}
+
+.fm-quickitem:nth-child(2) b {
+    color: var(--fm-gold);
+}
+
+.fm-quickitem:nth-child(3) b {
+    color: var(--fm-violet);
+}
+
+.fm-navbtn:focus:not(:focus-visible) {
+    outline: none;
 }
 
