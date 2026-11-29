@@ -1668,3 +1668,25 @@ body {
 /* ثيم المكس: كل شاشة بلون مختلف */
 .fm-app[data-theme='mix'] { }
 
+/* الثيم الكريمي الشيك */
+.fm-app[data-theme='cream'] {
+    --fm-bg: #efe7d6;
+    background-image: radial-gradient(130% 55% at 50% 0%, #fbf5e8 0%, rgba(239, 231, 214, 0.96) 52%, #e2d7c0 100%);
+    --fm-panel: #f8f2e4;
+    --fm-panel-2: #efe5cf;
+    --fm-line: rgba(96, 74, 46, 0.18);
+    --fm-ink: #453723;
+    --fm-ink-2: #857254;
+    --fm-teal: #c96f45;
+    --fm-teal-dark: #a85430;
+    color: var(--fm-ink);
+}
+.fm-app[data-theme='cream'] .fm-panel { background: linear-gradient(168deg, rgba(255, 255, 255, .55) 0%, rgba(248, 242, 228, .97) 42%, rgba(240, 231, 212, .98) 100%); border-color: rgba(96, 74, 46, .16); box-shadow: 0 10px 26px rgba(96, 74, 46, .14); }
+.fm-app[data-theme='cream'] .fm-nav { background: linear-gradient(180deg, rgba(250, 245, 232, .97), rgba(236, 227, 206, .99)); border-top-color: rgba(96, 74, 46, .18); }
+.fm-app[data-theme='cream'] .fm-balance { background: linear-gradient(135deg, #efe5cf, #e6dabd); border-color: rgba(96, 74, 46, .2); color: var(--fm-ink-2); }
+.fm-app[data-theme='cream'] .fm-pill { background: rgba(201, 111, 69, .14); color: #a85430; }
+.fm-app[data-theme='cream'] .fm-top { background: rgba(248, 243, 231, .92); border-bottom-color: rgba(96, 74, 46, .15); }
+.fm-app[data-theme='cream'] .fm-menuitem { background: var(--fm-panel-2); border-color: rgba(96, 74, 46, .14); }
+.fm-app[data-theme='cream'] .fm-theme { border-color: rgba(96, 74, 46, .2); }
+.fm-app[data-theme='cream'] .fm-quickbtn { background: #f8f2e4; }
+
