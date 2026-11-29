@@ -1773,3 +1773,12 @@ body {
 .fm-app[data-theme='mocha'] .fm-navbtn.c-blue { color: #8fa8c7; }
 .fm-app[data-theme='mocha'] .fm-navbtn.c-orange { color: #d996ab; }
 
+/* خلفية سودا خالص لكل الصفحات في وضع مكس (مع لمعة لون خفيفة فوق) */
+.fm-app { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(34, 242, 164, .08) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+.fm-app[data-theme='ocean'] { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(76, 184, 255, .08) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+.fm-app[data-theme='violet'] { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(164, 139, 255, .08) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+.fm-app[data-theme='sunset'] { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(255, 107, 129, .08) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+.fm-app[data-theme='olive'] { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(178, 194, 120, .08) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+.fm-app[data-theme='rose'] { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(230, 152, 178, .08) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+.fm-app[data-theme='mocha'] { --fm-bg: #000000; background-image: radial-gradient(130% 55% at 50% 0%, rgba(242, 229, 200, .06) 0%, rgba(0, 0, 0, .96) 52%, #000000 100%); }
+
