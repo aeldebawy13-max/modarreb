@@ -1690,3 +1690,53 @@ body {
 .fm-app[data-theme='cream'] .fm-theme { border-color: rgba(96, 74, 46, .2); }
 .fm-app[data-theme='cream'] .fm-quickbtn { background: #f8f2e4; }
 
+/* زيتي ووردي: ألوان شيك بتتناسق مع الكريمي */
+.fm-app[data-theme='olive'] {
+    --fm-bg: #141809;
+    background-image: radial-gradient(130% 55% at 50% 0%, #3a4419 0%, rgba(20, 24, 9, 0.94) 52%, #0d0f05 100%);
+    --fm-panel: #262c12;
+    --fm-panel-2: #323a18;
+    --fm-line: rgba(178, 194, 120, 0.22);
+    --fm-ink: #f3f7e6;
+    --fm-ink-2: #bcc69b;
+    --fm-teal: #b2c278;
+    --fm-teal-dark: #8a9a5b;
+}
+.fm-app[data-theme='olive'] .fm-panel { background: linear-gradient(168deg, rgba(178, 194, 120, .10) 0%, rgba(38, 44, 18, .96) 42%, rgba(22, 26, 9, .98) 100%); border-color: rgba(178, 194, 120, .2); }
+.fm-app[data-theme='olive'] .fm-nav { background: linear-gradient(180deg, rgba(50, 58, 24, .97), rgba(20, 24, 9, .99)); }
+.fm-app[data-theme='olive'] .fm-balance { background: linear-gradient(135deg, #323a18, #1e240c); border-color: rgba(178, 194, 120, .3); }
+.fm-app[data-theme='olive'] .fm-pill { background: rgba(178, 194, 120, .16); color: #e7f0c9; }
+.fm-app[data-theme='rose'] {
+    --fm-bg: #1d0d14;
+    background-image: radial-gradient(130% 55% at 50% 0%, #57253a 0%, rgba(29, 13, 20, 0.94) 52%, #140710 100%);
+    --fm-panel: #381827;
+    --fm-panel-2: #472033;
+    --fm-line: rgba(230, 152, 178, 0.22);
+    --fm-ink: #fdf0f4;
+    --fm-ink-2: #dbb3c2;
+    --fm-teal: #e698b2;
+    --fm-teal-dark: #c4738a;
+}
+.fm-app[data-theme='rose'] .fm-panel { background: linear-gradient(168deg, rgba(230, 152, 178, .10) 0%, rgba(56, 24, 39, .96) 42%, rgba(32, 12, 22, .98) 100%); border-color: rgba(230, 152, 178, .22); }
+.fm-app[data-theme='rose'] .fm-nav { background: linear-gradient(180deg, rgba(71, 32, 51, .97), rgba(29, 13, 20, .99)); }
+.fm-app[data-theme='rose'] .fm-balance { background: linear-gradient(135deg, #472033, #2a1019); border-color: rgba(230, 152, 178, .3); }
+.fm-app[data-theme='rose'] .fm-pill { background: rgba(230, 152, 178, .16); color: #ffd9e6; }
+
+/* ألوان ترابية شيك جوه الصفحات الكريمية */
+.fm-app[data-theme='cream'] .fm-menuicon.c-teal { color: #4f8a7c; }
+.fm-app[data-theme='cream'] .fm-menuicon.c-gold { color: #c96f45; }
+.fm-app[data-theme='cream'] .fm-menuicon.c-violet { color: #8a6f9e; }
+.fm-app[data-theme='cream'] .fm-menuicon.c-blue { color: #5b7fa6; }
+.fm-app[data-theme='cream'] .fm-menuicon.c-orange { color: #c4738a; }
+.fm-app[data-theme='cream'] .fm-quickbtn.c-teal { color: #4f8a7c; border-color: rgba(79,138,124,.4); }
+.fm-app[data-theme='cream'] .fm-quickbtn.c-gold { color: #c96f45; border-color: rgba(201,111,69,.4); }
+.fm-app[data-theme='cream'] .fm-quickbtn.c-violet { color: #8a6f9e; border-color: rgba(138,111,158,.4); }
+.fm-app[data-theme='cream'] .fm-quickbtn.c-blue { color: #5b7fa6; border-color: rgba(91,127,166,.4); }
+.fm-app[data-theme='cream'] .fm-quickbtn.c-orange { color: #c4738a; border-color: rgba(196,115,138,.4); }
+.fm-app[data-theme='cream'] .fm-navbtn.c-gold { color: #c96f45; }
+.fm-app[data-theme='cream'] .fm-navbtn.c-violet { color: #8a6f9e; }
+.fm-app[data-theme='cream'] .fm-navbtn.c-teal { color: #4f8a7c; }
+.fm-app[data-theme='cream'] .fm-navbtn.c-blue { color: #5b7fa6; }
+.fm-app[data-theme='cream'] .fm-navbtn.c-orange { color: #c4738a; }
+.fm-app[data-theme='cream'] .fm-themedot { box-shadow: 0 0 6px rgba(96,74,46,.35); }
+
