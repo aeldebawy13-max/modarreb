@@ -1293,3 +1293,11 @@ body {
     font-weight: 700;
 }
 
+.fm-link {
+    white-space: nowrap;
+    color: #2ee6a8;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
