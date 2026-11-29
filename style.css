@@ -1740,3 +1740,36 @@ body {
 .fm-app[data-theme='cream'] .fm-navbtn.c-orange { color: #c4738a; }
 .fm-app[data-theme='cream'] .fm-themedot { box-shadow: 0 0 6px rgba(96,74,46,.35); }
 
+/* الموكا: غامق وكريمي كلمسات خفيفة */
+.fm-app[data-theme='mocha'] {
+    --fm-bg: #17110b;
+    background-image: radial-gradient(130% 55% at 50% 0%, #40301c 0%, rgba(23, 17, 11, 0.94) 52%, #0e0a06 100%);
+    --fm-panel: #251a10;
+    --fm-panel-2: #302214;
+    --fm-line: rgba(242, 229, 200, 0.18);
+    --fm-ink: #f2e5c8;
+    --fm-ink-2: #bda989;
+    --fm-teal: #e0b47e;
+    --fm-teal-dark: #c08e54;
+}
+.fm-app[data-theme='mocha'] .fm-panel { background: linear-gradient(168deg, rgba(242, 229, 200, .08) 0%, rgba(37, 26, 16, .96) 42%, rgba(20, 13, 8, .98) 100%); border-color: rgba(242, 229, 200, .16); }
+.fm-app[data-theme='mocha'] .fm-nav { background: linear-gradient(180deg, rgba(48, 34, 20, .97), rgba(23, 17, 11, .99)); border-top-color: rgba(242, 229, 200, .14); }
+.fm-app[data-theme='mocha'] .fm-balance { background: linear-gradient(135deg, #302214, #1c130a); border-color: rgba(224, 180, 126, .3); color: var(--fm-ink-2); }
+.fm-app[data-theme='mocha'] .fm-pill { background: rgba(224, 180, 126, .15); color: #f2ddba; }
+.fm-app[data-theme='mocha'] .fm-menuitem { border-color: rgba(242, 229, 200, .12); }
+.fm-app[data-theme='mocha'] .fm-menuicon.c-teal { color: #9db38a; }
+.fm-app[data-theme='mocha'] .fm-menuicon.c-gold { color: #e0906a; }
+.fm-app[data-theme='mocha'] .fm-menuicon.c-violet { color: #b79ed1; }
+.fm-app[data-theme='mocha'] .fm-menuicon.c-blue { color: #8fa8c7; }
+.fm-app[data-theme='mocha'] .fm-menuicon.c-orange { color: #d996ab; }
+.fm-app[data-theme='mocha'] .fm-quickbtn.c-teal { color: #9db38a; border-color: rgba(157,179,138,.4); }
+.fm-app[data-theme='mocha'] .fm-quickbtn.c-gold { color: #e0906a; border-color: rgba(224,144,106,.4); }
+.fm-app[data-theme='mocha'] .fm-quickbtn.c-violet { color: #b79ed1; border-color: rgba(183,158,209,.4); }
+.fm-app[data-theme='mocha'] .fm-quickbtn.c-blue { color: #8fa8c7; border-color: rgba(143,168,199,.4); }
+.fm-app[data-theme='mocha'] .fm-quickbtn.c-orange { color: #d996ab; border-color: rgba(217,150,171,.4); }
+.fm-app[data-theme='mocha'] .fm-navbtn.c-gold { color: #e0906a; }
+.fm-app[data-theme='mocha'] .fm-navbtn.c-violet { color: #b79ed1; }
+.fm-app[data-theme='mocha'] .fm-navbtn.c-teal { color: #9db38a; }
+.fm-app[data-theme='mocha'] .fm-navbtn.c-blue { color: #8fa8c7; }
+.fm-app[data-theme='mocha'] .fm-navbtn.c-orange { color: #d996ab; }
+
