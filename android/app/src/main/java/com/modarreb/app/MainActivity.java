@@ -10,8 +10,12 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 
+import androidx.webkit.ServiceWorkerClientCompat;
+import androidx.webkit.ServiceWorkerControllerCompat;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
+
+import java.io.ByteArrayInputStream;
 
 public class MainActivity extends Activity {
 
@@ -38,7 +42,19 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setTextZoom(100);
         settings.setSupportZoom(false);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+
+        // الملفات كلها جوّه التطبيق، فمش محتاجين service worker. بنقفله عشان أي تحديث يظهر أول ما يفتح.
+        try {
+            ServiceWorkerControllerCompat.getInstance().setServiceWorkerClient(
+                    new ServiceWorkerClientCompat() {
+                        @Override
+                        public WebResourceResponse shouldInterceptRequest(WebResourceRequest request) {
+                            return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
+                        }
+                    });
+        } catch (Throwable ignored) {
+        }
 
         web.setBackgroundColor(0xFF04100B);
         web.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
