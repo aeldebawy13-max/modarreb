@@ -97,6 +97,7 @@
     function closeSheet() {
         sheet.style.display = 'none';
         sheet.innerHTML = '';
+        try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
         refresh();
     }
 
