@@ -1,0 +1,284 @@
+/* ============================================================
+   مدرب الكورة — تحسينات الوضوح والتمرير
+   ============================================================ */
+
+/* 1) التطبيق ارتفاعه قد الشاشة، والـmain هو اللي بيتحرك (مش الصفحة) */
+html {
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+#root,
+.pwa-shell,
+.pwa-card {
+    height: 100%;
+    min-height: 0;
+}
+.fm-app {
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0;
+    padding-bottom: 0;
+}
+.fm-top {
+    flex: 0 0 auto;
+}
+.fm-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-top: calc(var(--ux-bar-h, 0px) + 14px);
+    padding-bottom: calc(var(--ux-nav-h, 0px) + 18px);
+    scroll-padding-top: calc(var(--ux-bar-h, 0px) + 14px);
+}
+.fm-onboard {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 40px;
+}
+.fm-foot {
+    display: none;
+}
+/* النافبار القديم بيتشال، وبنحط واحد أوضح مكانه */
+.fm-nav {
+    display: none !important;
+}
+
+/* 2) شريط الخطوة الجاية */
+.ux-step {
+    position: fixed;
+    top: var(--ux-top, 56px);
+    left: 0;
+    right: 0;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, rgba(9, 40, 29, 0.99), rgba(6, 26, 18, 0.97));
+    border-bottom: 1px solid rgba(34, 242, 164, 0.28);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    font-family: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #f3fff9;
+    box-sizing: border-box;
+}
+.ux-steptxt {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.ux-stepk {
+    display: block;
+    font-size: 11px;
+    color: #9ad9bd;
+    font-weight: 700;
+}
+.ux-stepv {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ux-cta {
+    flex: 0 0 auto;
+    min-height: 46px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(140deg, #22f2a4, #0fbf88);
+    color: #04120c;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14.5px;
+    cursor: pointer;
+}
+.ux-help {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(34, 242, 164, 0.35);
+    background: rgba(16, 52, 40, 0.9);
+    color: #d6ffee;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* 3) النافبار الجديد */
+.ux-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(9, 40, 29, 0.99), rgba(5, 22, 16, 1));
+    border-top: 1px solid rgba(94, 255, 196, 0.18);
+    font-family: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+}
+.ux-navbtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 52px;
+    padding: 4px 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #a6d2bf;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ux-navbtn .ux-ico {
+    font-size: 19px;
+    line-height: 1;
+}
+.ux-navbtn.is-on {
+    color: #04120c;
+    background: linear-gradient(140deg, #22f2a4, #0fbf88);
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(34, 242, 164, 0.3);
+}
+
+/* 4) الشيتات: الجرايد والمساعدة */
+.ux-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    background: #04100b;
+    font-family: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #f3fff9;
+}
+.ux-sheethead {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
+    border-bottom: 1px solid rgba(94, 255, 196, 0.16);
+    background: linear-gradient(180deg, #0b2a1f, #061a12);
+}
+.ux-sheettitle {
+    font-size: 18px;
+    font-weight: 800;
+}
+.ux-close {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    border: 1px solid rgba(94, 255, 196, 0.25);
+    background: rgba(16, 52, 40, 0.9);
+    color: #eafff6;
+    font-size: 17px;
+    font-family: inherit;
+    cursor: pointer;
+}
+.ux-sheetbody {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 14px calc(40px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.ux-card {
+    background: linear-gradient(168deg, rgba(34, 242, 164, 0.1) 0%, rgba(16, 52, 40, 0.96) 42%, rgba(9, 32, 23, 0.98) 100%);
+    border: 1px solid rgba(34, 242, 164, 0.18);
+    border-radius: 16px;
+    padding: 14px;
+}
+.ux-newsm {
+    font-size: 11px;
+    color: #9ad9bd;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.ux-newsh {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.55;
+    margin-bottom: 6px;
+}
+.ux-newsb {
+    font-size: 13px;
+    line-height: 1.85;
+    color: #cfe9de;
+}
+.ux-step-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.ux-step-row + .ux-step-row {
+    margin-top: 12px;
+}
+.ux-num {
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(34, 242, 164, 0.18);
+    color: #22f2a4;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ux-big {
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(140deg, #22f2a4, #0fbf88);
+    color: #04120c;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* 5) قراية أوضح على الموبايل */
+.fm-p {
+    font-size: 13.5px;
+    line-height: 1.75;
+}
+.fm-h3 {
+    font-size: 15px;
+}
+.fm-quickitem b {
+    font-size: 12.5px;
+}
+.fm-menuitem {
+    min-height: 56px;
+}
