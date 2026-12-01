@@ -294,3 +294,11 @@
         boot();
     }
 })();
+
+window.__uxToast = function (m) {
+    var t = document.getElementById('ux-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'ux-toast'; document.body.appendChild(t); }
+    t.textContent = m; t.className = 'is-on';
+    clearTimeout(window.__uxToastT);
+    window.__uxToastT = setTimeout(function () { t.className = ''; }, 3200);
+};
