@@ -1897,3 +1897,4 @@ svg.fm-avatar{ background:none !important; border:none !important; box-shadow:no
 
 /* إصابات */
 .fm-injbadge{ font-size:11px; font-weight:800; color:#ffc2b0; background:rgba(140,40,30,.35); border:1px solid rgba(255,130,110,.4); border-radius:999px; padding:1px 7px; }
+.fm-player .fm-sell{ margin-inline-start:auto; font-size:11px; padding:4px 9px; white-space:nowrap; }
