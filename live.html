@@ -134,7 +134,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#04100b';ctx.fi
 var last=performance.now();
 function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;try{step(dt)}catch(e){}draw();requestAnimationFrame(loop)}
 var b=document.getElementById('back');if(document.referrer||history.length>1){b.style.display='block';b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}}
-window.__live={get:function(){return {score:score,time:time,state:state,ball:ball,P:P}},setIn:function(x,y){jx=x;jy=y},pass:function(){passEdge=true},shoot:function(){shootEdge=true}};
+window.__live={get:function(){return {score:score,time:time,state:state,ball:ball,P:P,ctl:P.indexOf(ctl)}},setIn:function(x,y){jx=x;jy=y},pass:function(){passEdge=true},shoot:function(){shootEdge=true}};
 reset();updHud();requestAnimationFrame(loop);
 })();
 </script></body></html>
