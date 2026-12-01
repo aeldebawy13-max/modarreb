@@ -42,7 +42,17 @@
     sheet.className = 'ux-sheet';
     sheet.style.display = 'none';
 
+    var liveBtn = document.createElement('button');
+    liveBtn.type = 'button';
+    liveBtn.className = 'ux-live';
+    liveBtn.innerHTML = '🎮 العب بإيدك';
+    liveBtn.addEventListener('click', function () {
+        var me = txt($('.fm-topname')) || 'فريقك';
+        var opp = opponent() || 'المنافس';
+        location.href = 'live.html?home=' + encodeURIComponent(me) + '&opp=' + encodeURIComponent(opp);
+    });
     function mount() {
+        if (!liveBtn.isConnected) document.body.appendChild(liveBtn);
         if (!bar.isConnected) document.body.appendChild(bar);
         if (!nav.isConnected) document.body.appendChild(nav);
         if (!sheet.isConnected) document.body.appendChild(sheet);
@@ -232,11 +242,13 @@
         if (!s || !app || !hasNav || s.phase === 'start') {
             bar.style.display = 'none';
             nav.style.display = 'none';
+            liveBtn.style.display = 'none';
             measure();
             return;
         }
 
         nav.style.display = 'grid';
+        liveBtn.style.display = sheet.style.display === 'flex' ? 'none' : 'block';
         var idx = activeTab();
         var key = 'none';
         for (var i = 0; i < TABS.length; i++) { if (TABS[i].tab === idx) key = TABS[i].key; }
