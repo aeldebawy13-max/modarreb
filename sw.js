@@ -1,4 +1,4 @@
-const CACHE = 'modarreb-v13';
+const CACHE = 'modarreb-v14';
 const ASSETS = [
     './',
     './index.html',
