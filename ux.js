@@ -302,3 +302,9 @@ window.__uxToast = function (m) {
     clearTimeout(window.__uxToastT);
     window.__uxToastT = setTimeout(function () { t.className = ''; }, 3200);
 };
+
+setInterval(function () {
+    var b = document.querySelector('.ux-live');
+    if (!b) return;
+    if (document.body.innerText.indexOf('اختار نادي') !== -1) b.style.display = 'none';
+}, 400);
