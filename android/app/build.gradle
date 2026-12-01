@@ -10,8 +10,8 @@ android {
         applicationId 'com.modarreb.app'
         minSdk 23
         targetSdk 34
-        versionCode 11
-        versionName '1.4-e'
+        versionCode 12
+        versionName '1.4-f'
     }
 
     signingConfigs {
