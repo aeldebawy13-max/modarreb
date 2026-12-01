@@ -12,6 +12,7 @@ on:
       - 'style.css'
       - 'ux.css'
       - 'ux.js'
+      - 'live.html'
       - 'manifest.webmanifest'
       - 'sw.js'
       - 'icons/**'
@@ -37,7 +38,7 @@ jobs:
       - name: Stage web build into assets
         run: |
           mkdir -p android/app/src/main/assets
-          cp index.html app.js style.css ux.css ux.js manifest.webmanifest sw.js android/app/src/main/assets/
+          cp index.html app.js style.css ux.css ux.js live.html manifest.webmanifest sw.js android/app/src/main/assets/
           cp -r icons android/app/src/main/assets/icons
           ls -l android/app/src/main/assets
 
