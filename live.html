@@ -102,14 +102,16 @@ function penalty(team){
  showCard(sh,'بنالتي لـ '+tname(team));
  setTimeout(function(){if(state!='play')return;var gx=(GX1+GX2)/2+rnd(-2.4,2.4);kick(sh,gx,team==0?0:H,31)},1000);
 }
+function outCount(team){return P.filter(function(x){return x.team==team&&!x.gk&&!x.out}).length}
 function foul(e,o){
- if(state!='play'||e.out)return;
+ if(state!='play'||!e||!o||e.out||o.out)return;
  var inBox=e.team==0?o.y>H-16.5:o.y<16.5;
  if(o.x<14||o.x>54)inBox=false;
  var roll=Math.random();
- if(inBox&&roll<.8){penalty(o.team);return}
- if(roll<.12){sendOff(e);return}
- if(roll<.5){e.cards++;if(e.cards>=2){sendOff(e);return}showCard(e,'كارت أصفر لـ '+tname(e.team));}
+ if(inBox&&roll<.75){penalty(o.team);return}
+ var canRed=outCount(e.team)>3;
+ if(roll<.03&&canRed){sendOff(e);return}
+ if(roll<.32){e.cards++;if(e.cards>=2&&canRed){sendOff(e);return}showCard(e,'كارت أصفر لـ '+tname(e.team));}
  ball.own=o;lastTouch=o;ball.vx=ball.vy=0;o.cd=0;
  var dx=o.x-e.x,dy=o.y-e.y,d=Math.hypot(dx,dy)||1;o.x+=dx/d*2.2;o.y+=dy/d*2.2;e.cd=1.1;
 }
@@ -140,7 +142,7 @@ function step(dt){
  if(kickCd>0)kickCd-=dt;
  if(ball.own){var o=ball.own;var sp2=Math.hypot(o.vx,o.vy),ux=sp2>.5?o.vx/sp2:0,uy=sp2>.5?o.vy/sp2:(o.team==0?-1:1);ball.x=o.x+ux*1.6;ball.y=o.y+uy*1.6;ball.vx=o.vx;ball.vy=o.vy;
   // tackle
-  P.forEach(function(e){if(e.out||e.team==o.team||e.cd>0)return;if(dist(e,o)>=(e.lunge>0?2.4:1.7))return;if(Math.random()<dt*(e.team==1?2.2:3.5)){ball.own=e;lastTouch=e;e.cd=.3;o.cd=.8}else if(Math.random()<dt*1.9){foul(e,o)}});
+  P.forEach(function(e){if(e.out||e.team==o.team||e.cd>0)return;if(dist(e,o)>=(e.lunge>0?2.4:1.7))return;if(Math.random()<dt*(e.team==1?2.2:3.5)){ball.own=e;lastTouch=e;e.cd=.3;o.cd=.8}else if(Math.random()<dt*.5){foul(e,o)}});
  } else {
   ball.x+=ball.vx*dt;ball.y+=ball.vy*dt;var f=Math.pow(.35,dt);ball.vx*=f;ball.vy*=f;
   if(kickCd<=0){var c=null,cd=1e9;P.forEach(function(p){var d=dist(p,ball);var r=p.gk?2.6:1.7;if(p.cd<=0&&d<r&&d<cd){cd=d;c=p}});if(c){ball.own=c;lastTouch=c;c.cd=.1}}
@@ -178,7 +180,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0d1b17';ctx.fi
 var last=performance.now();
 function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;try{step(dt)}catch(e){}draw();requestAnimationFrame(loop)}
 var b=document.getElementById('back');if(document.referrer||history.length>1){b.style.display='block';b.onclick=function(){if(history.length>1)history.back();else location.href='index.html'}}
-window.__live={get:function(){return {score:score,time:time,state:state,ball:ball,P:P,ctl:P.indexOf(ctl)}},foulTest:function(){var e=P.filter(function(p){return p.team==1&&!p.gk&&!p.out})[0];var o=P.filter(function(p){return p.team==0&&!p.gk&&!p.out})[0];foul(e,o);return {cards:e.cards,out:e.out,own:ball.own?ball.own.team:null,state:state}},setIn:function(x,y){jx=x;jy=y},pass:function(){passEdge=true},shoot:function(){shootEdge=true},ff:function(t){time=t}};
+window.__live={get:function(){return {score:score,time:time,state:state,ball:ball,P:P,ctl:P.indexOf(ctl)}},foulTest:function(){var e=P.filter(function(p){return p.team==1&&!p.gk&&!p.out})[0];var o=P.filter(function(p){return p.team==0&&!p.gk&&!p.out})[0];if(!e||!o)return {skip:true};foul(e,o);return {cards:e.cards,out:!!e.out,own:ball.own?ball.own.team:null,state:state,outs:P.filter(function(p){return p.out}).length}},setIn:function(x,y){jx=x;jy=y},pass:function(){passEdge=true},shoot:function(){shootEdge=true},ff:function(t){time=t}};
 reset();updHud();requestAnimationFrame(loop);
 })();
 </script></body></html>
