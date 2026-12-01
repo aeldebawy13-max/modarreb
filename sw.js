@@ -1,4 +1,4 @@
-const CACHE = 'modarreb-v4';
+const CACHE = 'modarreb-v5';
 const ASSETS = [
     './',
     './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
     './style.css',
     './ux.css',
     './ux.js',
+    './live.html',
     './manifest.webmanifest',
     './icons/icon-192.png',
     './icons/icon-512.png',
