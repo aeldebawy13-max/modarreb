@@ -1889,3 +1889,8 @@ button:active, .fm-navbtn:active, .fm-chipbtn:active { transform: scale(.94); }
 .fm-dot-r svg{ width:100%; height:100%; display:block; border-radius:0; overflow:visible; }
 .fm-dot.is-away .fm-dot-r{ opacity:.92; filter:saturate(.85); }
 .fm-dot-n{ font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.7); }
+
+/* القميص نفسه من غير دايرة وراه */
+svg.fm-avatar{ background:none !important; border:none !important; box-shadow:none !important; border-radius:0 !important; overflow:visible !important; }
+.fm-dot-r{ width:38px !important; height:38px !important; }
+.fm-pitch.is-compact .fm-dot-r{ width:32px !important; height:32px !important; }
