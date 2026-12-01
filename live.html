@@ -18,6 +18,7 @@ html,body{margin:0;height:100%;background:#0d1b17;overflow:hidden;touch-action:n
 #msg button{min-height:52px;padding:0 28px;border:0;border-radius:14px;background:linear-gradient(140deg,#7bbfa6,#4f9a82);font:800 17px inherit;color:#0d1b17}
 #sug{position:fixed;left:8px;right:8px;bottom:calc(160px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:8px;background:rgba(4,16,11,.9);border:1px solid #7bbfa6;border-radius:12px;padding:8px 10px;font-size:13px;z-index:7}
 #sug button{border:0;border-radius:9px;background:#7bbfa6;color:#0d1b17;font:800 13px inherit;padding:6px 12px}
+#cm{position:fixed;top:calc(52px + env(safe-area-inset-top));left:8px;right:8px;z-index:6;text-align:center;font-size:13px;font-weight:700;color:#e8f6ee;background:rgba(4,16,11,.6);border-radius:10px;padding:5px 8px;display:none}
 #msg small{font-size:13px;font-weight:600;color:#a6d2bf;line-height:1.7}
 </style></head><body>
 <canvas id="c"></canvas>
@@ -25,6 +26,7 @@ html,body{margin:0;height:100%;background:#0d1b17;overflow:hidden;touch-action:n
 <button class="back" id="back">رجوع</button>
 <div id="joy"><div id="knob"></div></div>
 <div class="btn" id="bPass">تمرير</div><div class="btn" id="bShoot">تصويب</div>
+<div id="cm"></div>
 <div id="sug"></div>
 <div id="msg"></div>
 <script>
@@ -85,13 +87,15 @@ function aiThink(p,dt){
 function moveTo(p,tx,ty,sp,dt){var dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);if(d<.4){p.vx*=.8;p.vy*=.8;return}p.vx+=(dx/d*sp-p.vx)*Math.min(1,dt*8);p.vy+=(dy/d*sp-p.vy)*Math.min(1,dt*8)}
 var boost=1,boostT=null,sugDone=0;
 function tname(t){return t==0?HN:AN}
+var CM={goal:['جوووول! ضربة تحفة','الشبكة بتهتز! هدف جميل','هدف يتقدم بيه الفريق، والجمهور واقف'],yel:['الحكم بيطلع الأصفر، إنذار واضح','تدخل متأخر والحكم مش هيسامح'],red:['كارت أحمر! الفريق هيكمل ناقص','طرد مباشر، ماتش جديد دلوقتي'],pen:['بنالتي! الحكم أشّر على النقطة','الكل ساكت قبل ما الكرة تتحط على النقطة'],half:['صافرة نهاية الشوط، وفرصة للمدرب']};
+var cmT=null;function say(k){var a=CM[k];if(!a)return;var el=document.getElementById('cm');el.textContent=a[Math.floor(Math.random()*a.length)];el.style.display='block';clearTimeout(cmT);cmT=setTimeout(function(){el.style.display='none'},3500)}
 function showCard(p,txt){
  msg.style.display='flex';msg.style.background='rgba(4,16,11,.35)';msg.innerHTML='<div style="font-size:26px">'+txt+'</div><small>'+p.nm+'</small>';
  setTimeout(function(){if(state=='play')hideMsg()},1100);
 }
 function sendOff(p){p.out=true;p.vx=0;p.vy=0;if(ball.own===p)ball.own=null;
  if(ctl===p){var nx=P.filter(function(x){return x.team==0&&!x.gk&&!x.out})[0];if(nx)ctl=nx}
- showCard(p,(p.team==0?'كارت أحمر! ':'كارت أحمر للمنافس! ')+tname(p.team)+' بيلعب ناقص');}
+ say('red');showCard(p,(p.team==0?'كارت أحمر! ':'كارت أحمر للمنافس! ')+tname(p.team)+' بيلعب ناقص');}
 function penalty(team){
  var spot=team==0?11:H-11;
  var cand=P.filter(function(x){return x.team==team&&!x.gk&&!x.out});
@@ -99,7 +103,7 @@ function penalty(team){
  var sh=cand.sort(function(a,b){return b.rt-a.rt})[0];
  sh.x=W/2;sh.y=spot+(team==0?-1.6:1.6);sh.vx=sh.vy=0;
  ball.x=W/2;ball.y=spot;ball.vx=ball.vy=0;ball.own=sh;if(team==0)ctl=sh;
- showCard(sh,'بنالتي لـ '+tname(team));
+ say('pen');showCard(sh,'بنالتي لـ '+tname(team));
  setTimeout(function(){if(state!='play')return;var gx=(GX1+GX2)/2+rnd(-2.4,2.4);kick(sh,gx,team==0?0:H,31)},1000);
 }
 function outCount(team){return P.filter(function(x){return x.team==team&&!x.gk&&!x.out}).length}
@@ -111,7 +115,7 @@ function foul(e,o){
  if(inBox&&roll<.75){penalty(o.team);return}
  var canRed=outCount(e.team)>3;
  if(roll<.03&&canRed){sendOff(e);return}
- if(roll<.32){e.cards++;if(e.cards>=2&&canRed){sendOff(e);return}showCard(e,'كارت أصفر لـ '+tname(e.team));}
+ if(roll<.32){e.cards++;if(e.cards>=2&&canRed){sendOff(e);return}say('yel');showCard(e,'كارت أصفر لـ '+tname(e.team));}
  ball.own=o;lastTouch=o;ball.vx=ball.vy=0;o.cd=0;
  var dx=o.x-e.x,dy=o.y-e.y,d=Math.hypot(dx,dy)||1;o.x+=dx/d*2.2;o.y+=dy/d*2.2;e.cd=1.1;
 }
@@ -149,7 +153,7 @@ function step(dt){
  }
  P.forEach(function(p){if(p.lunge>0)p.lunge-=dt});
  // bounds / goals
- if(ball.y<0||ball.y>H){var scorer=ball.y<0?0:1;if(ball.x>GX1&&ball.x<GX2){score[scorer]++;state='goal';flash((scorer==0?'جوووول! ⚽ ':'جون علينا 😬 ')+score[0]+' - '+score[1]);setTimeout(function(){kickoff(scorer==0?1:0);state='play';hideMsg()},1800);updHud();return}
+ if(ball.y<0||ball.y>H){var scorer=ball.y<0?0:1;if(ball.x>GX1&&ball.x<GX2){score[scorer]++;state='goal';say('goal');flash((scorer==0?'جوووول! ⚽ ':'جون علينا 😬 ')+score[0]+' - '+score[1]);setTimeout(function(){kickoff(scorer==0?1:0);state='play';hideMsg()},1800);updHud();return}
   var defTeam=ball.y<0?1:0;var gk=P.filter(function(p){return p.team==defTeam&&p.gk})[0];ball.own=gk;ball.x=gk.x;ball.y=defTeam==0?H-4:4;ball.vx=ball.vy=0;gk.y=defTeam==0?H-3:3}
  if(ball.x<0||ball.x>W){var team=lastTouch&&lastTouch.team==0?1:0;var cx=ball.x<0?1:W-1;var best=null,bd2=1e9;P.forEach(function(p){if(p.team==team&&!p.gk){var d=Math.abs(p.y-ball.y);if(d<bd2){bd2=d;best=p}}});best.x=cx;best.y=Math.max(3,Math.min(H-3,ball.y));ball.own=best;ball.vx=ball.vy=0}
  updHud()}
@@ -157,7 +161,7 @@ function updHud(){document.getElementById('sc').textContent=score[0]+' - '+score
 var msg=document.getElementById('msg');
 function flash(t){msg.style.display='flex';msg.style.background='rgba(4,16,11,.55)';msg.innerHTML='<div style="font-size:30px">'+t+'</div>'}
 function hideMsg(){msg.style.display='none'}
-function showHalf(){state='pause';msg.style.display='flex';msg.style.background='rgba(4,16,11,.88)';msg.innerHTML='<div>نهاية الشوط الأول</div><div style="direction:ltr">'+score[0]+' - '+score[1]+'</div><button id="go">ابدأ الشوط التاني</button>';document.getElementById('go').onclick=function(){hideMsg();kickoff(1);state='play'}}
+function showHalf(){state='pause';say('half');msg.style.display='flex';msg.style.background='rgba(4,16,11,.88)';msg.innerHTML='<div>نهاية الشوط الأول</div><div style="direction:ltr">'+score[0]+' - '+score[1]+'</div><button id="go">ابدأ الشوط التاني</button>';document.getElementById('go').onclick=function(){hideMsg();kickoff(1);state='play'}}
 function saveRes(){try{localStorage.setItem('fm-live-result',JSON.stringify({club:HN,opp:AN,hg:score[0],ag:score[1],used:false,t:Date.now()}))}catch(e){}}
 function showEnd(){saveRes();msg.style.display='flex';msg.style.background='rgba(4,16,11,.9)';var r=score[0]>score[1]?'كسبت! 🏆':score[0]<score[1]?'خسرت 😔':'تعادل';
  msg.innerHTML='<div>'+r+'</div><div style="direction:ltr;font-size:34px">'+score[0]+' - '+score[1]+'</div><small>'+HN+' ضد '+AN+'</small><button id="again">العب تاني</button><small>النتيجة اتسجلت. ارجع للعبة وادوس «ابدأ الماتش»، والنتيجة دي هتتحسب في الدوري.</small>';document.getElementById('again').onclick=function(){hideMsg();reset()}}
