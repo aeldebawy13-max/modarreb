@@ -93,11 +93,11 @@ function sendOff(p){p.out=true;p.vx=0;p.vy=0;if(ball.own===p)ball.own=null;
  if(ctl===p){var nx=P.filter(function(x){return x.team==0&&!x.gk&&!x.out})[0];if(nx)ctl=nx}
  showCard(p,(p.team==0?'كارت أحمر! ':'كارت أحمر للمنافس! ')+tname(p.team)+' بيلعب ناقص');}
 function penalty(team){
- var spot=team==0?H-11:11;
+ var spot=team==0?11:H-11;
  var cand=P.filter(function(x){return x.team==team&&!x.gk&&!x.out});
  if(!cand.length)return;
  var sh=cand.sort(function(a,b){return b.rt-a.rt})[0];
- sh.x=W/2;sh.y=spot+(team==0?1.6:-1.6);sh.vx=sh.vy=0;
+ sh.x=W/2;sh.y=spot+(team==0?-1.6:1.6);sh.vx=sh.vy=0;
  ball.x=W/2;ball.y=spot;ball.vx=ball.vy=0;ball.own=sh;if(team==0)ctl=sh;
  showCard(sh,'بنالتي لـ '+tname(team));
  setTimeout(function(){if(state!='play')return;var gx=(GX1+GX2)/2+rnd(-2.4,2.4);kick(sh,gx,team==0?0:H,31)},1000);
