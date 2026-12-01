@@ -39,7 +39,7 @@ addEventListener('resize',resize);resize();
 function rnd(a,b){return a+Math.random()*(b-a)}
 var GX1=29,GX2=39;
 var P,ball,score,time,half,state,msgT,lastTouch,ctl,kickCd;
-var SQ=null;try{var sv=JSON.parse(localStorage.getItem('fm-save.v3')||'null');var sq=sv&&sv.squad;if(sq&&sq.length>=5){var by=function(pos,n){return sq.filter(function(x){return x.pos===pos}).sort(function(a,b){return b.rating-a.rating}).slice(0,n)};var g=by('حراسة',1),d=by('دفاع',2),m=by('وسط',1),f=by('هجوم',1);var rest=sq.slice().sort(function(a,b){return b.rating-a.rating});var pick=[g[0],d[0],d[1],m[0],f[0]];pick=pick.map(function(x){return x||rest.find(function(r){return pick.indexOf(r)<0&&r.pos!=='حراسة'})||rest[0]});SQ=pick}}catch(e){}
+var SQ=null;try{var sv=JSON.parse(localStorage.getItem('fm-save.v3')||'null');var sq=sv&&sv.squad;if(sq&&sq.length>=5){sq=sq.filter(function(x){return !(x.inj>0)});var by=function(pos,n){return sq.filter(function(x){return x.pos===pos}).sort(function(a,b){return b.rating-a.rating}).slice(0,n)};var g=by('حراسة',1),d=by('دفاع',2),m=by('وسط',1),f=by('هجوم',1);var rest=sq.slice().sort(function(a,b){return b.rating-a.rating});var pick=[g[0],d[0],d[1],m[0],f[0]];pick=pick.map(function(x){return x||rest.find(function(r){return pick.indexOf(r)<0&&r.pos!=='حراسة'})||rest[0]});SQ=pick}}catch(e){}
 var FORM=[[34,98],[14,78],[54,78],[22,62],[46,62]]; // home base (GK first)
 function mk(team,i){var b=FORM[i];var y=team==0?b[1]:H-b[1];var sp=team==0&&SQ&&SQ[i];return{nm:sp?sp.name.split(' ')[0]:'',rt:sp?sp.rating:50,team:team,i:i,x:b[0],y:y,bx:b[0],by:y,vx:0,vy:0,gk:i==0,cd:0,cards:0,out:false}}
 function kickoff(giveTo){P=[];for(var t=0;t<2;t++)for(var i=0;i<5;i++)P.push(mk(t,i));
