@@ -10,7 +10,7 @@ html,
 body {
     margin: 0;
     padding: 0;
-    background: #04100b;
+    background: #0d1b17;
     color: #eaf4ef;
     font-family: 'Cairo', 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
     -webkit-text-size-adjust: 100%;
@@ -26,7 +26,7 @@ body {
 .pwa-shell {
     min-height: 100vh;
     min-height: 100dvh;
-    background: #04100b;
+    background: #0d1b17;
     display: flex;
     justify-content: center;
 }
@@ -34,7 +34,7 @@ body {
 .pwa-card {
     width: 100%;
     max-width: 560px;
-    background: #04100b;
+    background: #0d1b17;
 }
 
 .fm-app {
@@ -115,13 +115,13 @@ body {
     --fm-line: rgba(94, 255, 196, 0.16);
     --fm-ink: #f3fff9;
     --fm-ink-2: #a6d2bf;
-    --fm-teal: #22f2a4;
-    --fm-teal-dark: #0fbf88;
+    --fm-teal: #7bbfa6;
+    --fm-teal-dark: #4f9a82;
     --fm-gold: #f2ead8;
-    --fm-red: #ff6b81;
-    --fm-violet: #a48bff;
-    --fm-blue: #4cb8ff;
-    --fm-orange: #ff9f43;
+    --fm-red: #c98a94;
+    --fm-violet: #9d90c4;
+    --fm-blue: #7fa9c9;
+    --fm-orange: #c9a074;
     background: var(--fm-bg);
     color: var(--fm-ink);
     font-family: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -382,7 +382,7 @@ body {
 .fm-chip.is-on {
     background: var(--fm-teal);
     border-color: var(--fm-teal);
-    color: #04120c;
+    color: #0d1b17;
     font-weight: 700;
 }
 
@@ -1126,8 +1126,8 @@ body {
 }
 
 .fm-navbtn.is-on {
-    color: #04120c;
-    background: linear-gradient(140deg, #22f2a4, #0fbf88);
+    color: #0d1b17;
+    background: linear-gradient(140deg, #7bbfa6, #4f9a82);
     box-shadow: 0 6px 16px rgba(34, 242, 164, 0.32);
     font-weight: 700;
 }
@@ -1249,7 +1249,7 @@ body {
 .fm-app .file-button[data-variant="primary"] {
     background: linear-gradient(135deg, #2ee6a8, #14a97d);
     border-color: transparent;
-    color: #04120c;
+    color: #0d1b17;
 }
 
 .fm-app .file-button[data-variant="secondary"] {
@@ -1570,7 +1570,7 @@ body {
     --fm-line: rgba(76, 184, 255, 0.22);
     --fm-ink: #eaf7ff;
     --fm-ink-2: #a4cbe4;
-    --fm-teal: #4cb8ff;
+    --fm-teal: #7fa9c9;
     --fm-teal-dark: #2c92dd;
 }
 .fm-app[data-theme='violet'] {
@@ -1581,7 +1581,7 @@ body {
     --fm-line: rgba(164, 139, 255, 0.24);
     --fm-ink: #f4efff;
     --fm-ink-2: #c3b3e8;
-    --fm-teal: #a48bff;
+    --fm-teal: #9d90c4;
     --fm-teal-dark: #8366ee;
 }
 .fm-app[data-theme='sunset'] {
@@ -1613,15 +1613,15 @@ body {
 .fm-navicon svg { width: 25px; height: 25px; }
 .fm-navlabel { font-size: 11.5px; }
 .fm-navbtn.c-gold { color: #f2ead8; }
-.fm-navbtn.c-violet { color: #a48bff; }
-.fm-navbtn.c-teal { color: #22f2a4; }
-.fm-navbtn.c-blue { color: #4cb8ff; }
-.fm-navbtn.c-orange { color: #ff9f43; }
+.fm-navbtn.c-violet { color: #9d90c4; }
+.fm-navbtn.c-teal { color: #7bbfa6; }
+.fm-navbtn.c-blue { color: #7fa9c9; }
+.fm-navbtn.c-orange { color: #c9a074; }
 .fm-navbtn.c-gold.is-on { color: #241a02; background: linear-gradient(140deg, #fbf6e9, #d8cdb4); box-shadow: 0 6px 16px rgba(242, 234, 216, .30); }
 .fm-navbtn.c-violet.is-on { color: #150b2e; background: linear-gradient(140deg, #bda6ff, #8366ee); box-shadow: 0 6px 16px rgba(164, 139, 255, .35); }
-.fm-navbtn.c-teal.is-on { color: #04120c; background: linear-gradient(140deg, #22f2a4, #0fbf88); box-shadow: 0 6px 16px rgba(34, 242, 164, .35); }
+.fm-navbtn.c-teal.is-on { color: #0d1b17; background: linear-gradient(140deg, #7bbfa6, #4f9a82); box-shadow: 0 6px 16px rgba(34, 242, 164, .35); }
 .fm-navbtn.c-blue.is-on { color: #03121f; background: linear-gradient(140deg, #7ccdff, #2c92dd); box-shadow: 0 6px 16px rgba(76, 184, 255, .35); }
-.fm-navbtn.c-orange.is-on { color: #221102; background: linear-gradient(140deg, #ffb56b, #f07f13); box-shadow: 0 6px 16px rgba(255, 159, 67, .35); }
+.fm-navbtn.c-orange.is-on { color: #221102; background: linear-gradient(140deg, #ffb56b, #b08457); box-shadow: 0 6px 16px rgba(255, 159, 67, .35); }
 
 /* اختصارات فوق في الرئيسية */
 .fm-quick { display: flex; gap: 7px; padding: 10px 12px 2px; overflow-x: auto; }
@@ -1629,18 +1629,18 @@ body {
     flex-shrink: 0; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 700;
     border: 1px solid var(--fm-line); background: var(--fm-panel-2); cursor: pointer;
 }
-.fm-quickbtn.c-teal { color: #22f2a4; border-color: rgba(34,242,164,.35); }
+.fm-quickbtn.c-teal { color: #7bbfa6; border-color: rgba(34,242,164,.35); }
 .fm-quickbtn.c-gold { color: #f2ead8; border-color: rgba(242, 234, 216,.35); }
-.fm-quickbtn.c-violet { color: #a48bff; border-color: rgba(164,139,255,.35); }
-.fm-quickbtn.c-blue { color: #4cb8ff; border-color: rgba(76,184,255,.35); }
-.fm-quickbtn.c-orange { color: #ff9f43; border-color: rgba(255,159,67,.35); }
+.fm-quickbtn.c-violet { color: #9d90c4; border-color: rgba(164,139,255,.35); }
+.fm-quickbtn.c-blue { color: #7fa9c9; border-color: rgba(76,184,255,.35); }
+.fm-quickbtn.c-orange { color: #c9a074; border-color: rgba(255,159,67,.35); }
 
 /* أيقونات قايمة المزيد بألوان */
-.fm-menuicon.c-teal { color: #22f2a4; }
+.fm-menuicon.c-teal { color: #7bbfa6; }
 .fm-menuicon.c-gold { color: #f2ead8; }
-.fm-menuicon.c-violet { color: #a48bff; }
-.fm-menuicon.c-blue { color: #4cb8ff; }
-.fm-menuicon.c-orange { color: #ff9f43; }
+.fm-menuicon.c-violet { color: #9d90c4; }
+.fm-menuicon.c-blue { color: #7fa9c9; }
+.fm-menuicon.c-orange { color: #c9a074; }
 
 /* كروت السوق أكبر */
 .fm-card { padding: 14px; gap: 9px; border-radius: 14px; }
@@ -1832,7 +1832,7 @@ button:active, .fm-navbtn:active, .fm-chipbtn:active { transform: scale(.94); }
 @media (prefers-reduced-motion: reduce) { .fm-main, .fm-panel, .fm-dot { animation: none !important; } }
 
 /* ===== لمسة حركة ثانية: أهداف، أرقام، قوائم، تابات ===== */
-@keyframes fm-scorepop { 0% { transform: scale(1); } 35% { transform: scale(1.5); color: #22f2a4; text-shadow: 0 0 18px rgba(34,242,164,.8); } 100% { transform: scale(1); } }
+@keyframes fm-scorepop { 0% { transform: scale(1); } 35% { transform: scale(1.5); color: #7bbfa6; text-shadow: 0 0 18px rgba(34,242,164,.8); } 100% { transform: scale(1); } }
 .fm-scorepop { display: inline-block; animation: fm-scorepop .7s ease-out; }
 @keyframes fm-goalbg { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes fm-goaltxt { 0% { transform: scale(.3) rotate(-6deg); opacity: 0; } 25% { transform: scale(1.25) rotate(2deg); opacity: 1; } 45% { transform: scale(1); } 100% { transform: scale(1.05); opacity: 1; } }
@@ -1841,8 +1841,8 @@ button:active, .fm-navbtn:active, .fm-chipbtn:active { transform: scale(.94); }
     background: radial-gradient(circle at 50% 45%, rgba(34,242,164,.28), rgba(0,0,0,.55) 70%); animation: fm-goalbg 1.9s ease-out forwards; }
 .fm-goalflash.is-conc { background: radial-gradient(circle at 50% 45%, rgba(255,90,90,.25), rgba(0,0,0,.55) 70%); }
 .fm-goaltxt { font-size: 40px; font-weight: 900; color: #fff; text-shadow: 0 0 24px rgba(34,242,164,.9), 0 4px 0 rgba(0,0,0,.5); animation: fm-goaltxt 1.9s ease-out forwards; }
-.fm-conf { position: absolute; left: 50%; top: 50%; width: 9px; height: 14px; border-radius: 2px; background: #22f2a4; animation: fm-conf 1.1s ease-out var(--d) forwards; }
-.fm-conf:nth-child(3n) { background: #4cb8ff; } .fm-conf:nth-child(3n+1) { background: #ff6b81; } .fm-conf:nth-child(4n) { background: #fff; }
+.fm-conf { position: absolute; left: 50%; top: 50%; width: 9px; height: 14px; border-radius: 2px; background: #7bbfa6; animation: fm-conf 1.1s ease-out var(--d) forwards; }
+.fm-conf:nth-child(3n) { background: #7fa9c9; } .fm-conf:nth-child(3n+1) { background: #c98a94; } .fm-conf:nth-child(4n) { background: #fff; }
 .fm-goalflash.is-conc .fm-conf { display: none; }
 /* تعليق ينزلق، قوائم متتابعة */
 @keyframes fm-slide { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
